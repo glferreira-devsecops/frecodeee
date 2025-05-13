@@ -25,7 +25,29 @@ Aplicativo full stack JavaScript para coordenação da vida noturna, inspirado e
 2. Inicie o backend (`cd backend && npm run dev`)
 3. Inicie o frontend (`cd frontend && npm run dev`)
 
-## Observações
+## Deploy em Produção
+### Backend (Render)
+
+1. Crie um novo serviço Web no Render apontando para a pasta `/backend` deste repositório.
+2. Configure as variáveis de ambiente no painel do Render conforme o arquivo `/backend/.env.example`:
+   - `MONGO_URI`: string de conexão do MongoDB Atlas ou outro serviço.
+   - `JWT_SECRET`: chave secreta para autenticação JWT.
+   - `YELP_API_KEY`: chave da API do Yelp.
+   - `PORT`: (opcional, Render define automaticamente, mas pode ser 5000).
+3. O comando de start já está configurado como `node server.js` no `package.json`.
+4. Agora o deploy pode ser automatizado utilizando o arquivo `render.yaml` presente na raiz do projeto. Basta conectar o repositório ao Render e o serviço será criado conforme a configuração desse arquivo.
+
+### Frontend (Render, Vercel ou Netlify)
+1. Crie um novo serviço Static Site (Render) ou projeto (Vercel/Netlify) apontando para a pasta `/frontend`.
+2. Configure a variável de ambiente `VITE_API_URL` para o endpoint público do backend (ex: `https://seu-backend-no-render.onrender.com`).
+3. O comando de build já está configurado como `vite build` e o diretório de saída é `dist`.
+
+### Observações Importantes
+- Certifique-se de que o frontend consome o backend pelo domínio público (não localhost).
+- Após o deploy, valide o fluxo completo: autenticação, busca de bares, presença, etc.
+- Consulte os arquivos `README.md` das pastas `frontend` e `backend` para instruções detalhadas de cada parte.
+
+---
 - Será necessário obter uma chave da API do Yelp e configurá-la no backend.
 - O projeto será hospedado publicamente ao final.
 
